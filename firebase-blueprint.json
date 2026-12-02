@@ -1,0 +1,805 @@
+{
+  "entities": {
+    "AdminRole": {
+      "title": "AdminRole",
+      "description": "Authorized administrator role assignment.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "maxLength": 128 },
+        "email": { "type": "string", "maxLength": 254 },
+        "role": { "type": "string", "enum": ["super_admin", "admin", "support_manager", "finance_manager", "technical_manager", "support_agent", "verification_officer", "email_admin"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email", "role", "createdAt"]
+    },
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Non-PII operational customer profile.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "maxLength": 128 },
+        "displayName": { "type": "string", "maxLength": 120 },
+        "role": { "type": "string", "enum": ["customer", "business", "developer", "super_admin", "admin", "support_manager", "finance_manager", "technical_manager", "support_agent", "verification_officer", "email_admin"] },
+        "planId": { "type": "string", "enum": ["free", "starter", "business", "professional", "enterprise"] },
+        "verificationStatus": { "type": "string", "enum": ["not_submitted", "submitted", "under_review", "approved", "rejected", "additional_info_required"] },
+        "preferredLanguage": { "type": "string", "enum": ["en", "am", "ar", "fr", "es"] },
+        "preferredCurrency": { "type": "string", "enum": ["USD", "EUR", "GBP", "ETB", "AED", "CAD", "JPY"] },
+        "suspended": { "type": "boolean" },
+        "banned": { "type": "boolean" },
+        "appEmailVerified": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "displayName", "role", "planId", "verificationStatus", "preferredLanguage", "preferredCurrency", "suspended", "createdAt", "updatedAt"]
+    },
+    "UserPrivateInfo": {
+      "title": "UserPrivateInfo",
+      "description": "PII-isolated private user contact and compliance record.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "maxLength": 128 },
+        "email": { "type": "string", "maxLength": 254 },
+        "phone": { "type": "string", "maxLength": 32 },
+        "companyName": { "type": "string", "maxLength": 160 },
+        "address": { "type": "string", "maxLength": 300 },
+        "country": { "type": "string", "maxLength": 4 },
+        "taxId": { "type": "string", "maxLength": 64 },
+        "twoFactorEnabled": { "type": "boolean" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email", "twoFactorEnabled", "updatedAt"]
+    },
+    "Country": {
+      "title": "Country",
+      "description": "Supported country telecom directory entry.",
+      "type": "object",
+      "properties": {
+        "code": { "type": "string", "maxLength": 4 },
+        "name": { "type": "string", "maxLength": 100 },
+        "dialCode": { "type": "string", "maxLength": 12 },
+        "flag": { "type": "string", "maxLength": 16 },
+        "regulatoryRequired": { "type": "boolean" },
+        "startingPrice": { "type": "number" },
+        "availableCount": { "type": "integer" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["code", "name", "dialCode", "flag", "regulatoryRequired", "startingPrice", "availableCount", "updatedAt"]
+    },
+    "TelecomProvider": {
+      "title": "TelecomProvider",
+      "description": "Non-secret telecom provider operational status record.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 64 },
+        "name": { "type": "string", "maxLength": 80 },
+        "enabled": { "type": "boolean" },
+        "mode": { "type": "string", "enum": ["live", "sandbox", "unconfigured"] },
+        "healthStatus": { "type": "string", "enum": ["healthy", "degraded", "offline"] },
+        "countriesSupported": { "type": "integer" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "name", "enabled", "mode", "healthStatus", "countriesSupported", "updatedAt"]
+    },
+    "PhoneNumber": {
+      "title": "PhoneNumber",
+      "description": "Customer-owned virtual phone number and telephony configuration.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "maxLength": 128 },
+        "phoneNumber": { "type": "string", "maxLength": 32 },
+        "countryCode": { "type": "string", "maxLength": 4 },
+        "region": { "type": "string", "maxLength": 100 },
+        "city": { "type": "string", "maxLength": 100 },
+        "numberType": { "type": "string", "enum": ["local", "toll_free", "national", "mobile", "business", "vanity"] },
+        "providerId": { "type": "string", "maxLength": 64 },
+        "monthlyPrice": { "type": "number" },
+        "setupFee": { "type": "number" },
+        "currency": { "type": "string", "maxLength": 8 },
+        "status": { "type": "string", "enum": ["active", "pending", "suspended", "released"] },
+        "voiceEnabled": { "type": "boolean" },
+        "smsEnabled": { "type": "boolean" },
+        "mmsEnabled": { "type": "boolean" },
+        "callForwardingTo": { "type": "string", "maxLength": 32 },
+        "voicemailEnabled": { "type": "boolean" },
+        "voicemailGreeting": { "type": "string", "maxLength": 400 },
+        "businessHours": { "type": "string", "maxLength": 120 },
+        "ivrEnabled": { "type": "boolean" },
+        "callRecordingConsent": { "type": "boolean" },
+        "renewsAt": { "type": "string", "maxLength": 40 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "phoneNumber", "countryCode", "numberType", "providerId", "monthlyPrice", "setupFee", "currency", "status", "voiceEnabled", "smsEnabled", "mmsEnabled", "voicemailEnabled", "ivrEnabled", "callRecordingConsent", "renewsAt", "createdAt", "updatedAt"]
+    },
+    "NumberOrder": {
+      "title": "NumberOrder",
+      "description": "Idempotent number purchase and provisioning order.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "maxLength": 128 },
+        "idempotencyKey": { "type": "string", "maxLength": 128 },
+        "phoneNumber": { "type": "string", "maxLength": 32 },
+        "countryCode": { "type": "string", "maxLength": 4 },
+        "numberType": { "type": "string", "maxLength": 32 },
+        "providerId": { "type": "string", "maxLength": 64 },
+        "monthlyPrice": { "type": "number" },
+        "setupFee": { "type": "number" },
+        "taxAmount": { "type": "number" },
+        "discountAmount": { "type": "number" },
+        "totalAmount": { "type": "number" },
+        "currency": { "type": "string", "maxLength": 8 },
+        "status": { "type": "string", "enum": ["pending", "awaiting_verification", "payment_processing", "provisioning", "active", "failed", "cancelled", "refunded"] },
+        "paymentMethod": { "type": "string", "maxLength": 40 },
+        "paymentReference": { "type": "string", "maxLength": 128 },
+        "providerOrderId": { "type": "string", "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "idempotencyKey", "phoneNumber", "countryCode", "numberType", "providerId", "monthlyPrice", "setupFee", "taxAmount", "discountAmount", "totalAmount", "currency", "status", "paymentMethod", "createdAt", "updatedAt"]
+    },
+    "Invoice": {
+      "title": "Invoice",
+      "description": "Billing invoice record.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "maxLength": 128 },
+        "orderId": { "type": "string", "maxLength": 128 },
+        "invoiceNumber": { "type": "string", "maxLength": 64 },
+        "description": { "type": "string", "maxLength": 240 },
+        "subtotal": { "type": "number" },
+        "taxAmount": { "type": "number" },
+        "discountAmount": { "type": "number" },
+        "totalAmount": { "type": "number" },
+        "currency": { "type": "string", "maxLength": 8 },
+        "status": { "type": "string", "enum": ["paid", "open", "refunded", "void"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "orderId", "invoiceNumber", "description", "subtotal", "taxAmount", "discountAmount", "totalAmount", "currency", "status", "createdAt"]
+    },
+    "Subscription": {
+      "title": "Subscription",
+      "description": "Customer subscription tier.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "maxLength": 128 },
+        "planId": { "type": "string", "enum": ["free", "starter", "business", "professional", "enterprise"] },
+        "status": { "type": "string", "enum": ["active", "past_due", "cancelled"] },
+        "billingCycle": { "type": "string", "enum": ["monthly", "annual"] },
+        "monthlyPrice": { "type": "number" },
+        "renewsAt": { "type": "string", "maxLength": 40 },
+        "cancelAtPeriodEnd": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "planId", "status", "billingCycle", "monthlyPrice", "renewsAt", "cancelAtPeriodEnd", "createdAt", "updatedAt"]
+    },
+    "SmsMessage": {
+      "title": "SmsMessage",
+      "description": "SMS/MMS conversation message record.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "maxLength": 128 },
+        "numberId": { "type": "string", "maxLength": 128 },
+        "phoneNumber": { "type": "string", "maxLength": 32 },
+        "counterparty": { "type": "string", "maxLength": 32 },
+        "direction": { "type": "string", "enum": ["inbound", "outbound"] },
+        "body": { "type": "string", "maxLength": 1600 },
+        "status": { "type": "string", "enum": ["queued", "sending", "sent", "delivered", "failed", "received"] },
+        "consentRecorded": { "type": "boolean" },
+        "read": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "numberId", "phoneNumber", "counterparty", "direction", "body", "status", "consentRecorded", "read", "createdAt"]
+    },
+    "CallRecord": {
+      "title": "CallRecord",
+      "description": "Voice call log and voicemail transcript record.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "maxLength": 128 },
+        "numberId": { "type": "string", "maxLength": 128 },
+        "phoneNumber": { "type": "string", "maxLength": 32 },
+        "counterparty": { "type": "string", "maxLength": 32 },
+        "direction": { "type": "string", "enum": ["inbound", "outbound"] },
+        "status": { "type": "string", "enum": ["completed", "missed", "voicemail", "busy"] },
+        "durationSec": { "type": "integer" },
+        "recordingConsent": { "type": "boolean" },
+        "voicemailTranscript": { "type": "string", "maxLength": 1000 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "numberId", "phoneNumber", "counterparty", "direction", "status", "durationSec", "recordingConsent", "createdAt"]
+    },
+    "PortingRequest": {
+      "title": "PortingRequest",
+      "description": "Number portability request.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "maxLength": 128 },
+        "existingNumber": { "type": "string", "maxLength": 32 },
+        "countryCode": { "type": "string", "maxLength": 4 },
+        "currentCarrier": { "type": "string", "maxLength": 100 },
+        "accountLast4": { "type": "string", "maxLength": 8 },
+        "authorizedName": { "type": "string", "maxLength": 120 },
+        "documentRef": { "type": "string", "maxLength": 240 },
+        "status": { "type": "string", "enum": ["submitted", "under_review", "approved", "rejected", "completed"] },
+        "rejectionReason": { "type": "string", "maxLength": 400 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "existingNumber", "countryCode", "currentCarrier", "accountLast4", "authorizedName", "documentRef", "status", "createdAt", "updatedAt"]
+    },
+    "VerificationRequest": {
+      "title": "VerificationRequest",
+      "description": "KYC and business compliance verification request.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "maxLength": 128 },
+        "entityType": { "type": "string", "enum": ["individual", "business"] },
+        "countryCode": { "type": "string", "maxLength": 4 },
+        "legalName": { "type": "string", "maxLength": 160 },
+        "registrationNumber": { "type": "string", "maxLength": 100 },
+        "documentType": { "type": "string", "maxLength": 64 },
+        "documentReference": { "type": "string", "maxLength": 240 },
+        "address": { "type": "string", "maxLength": 300 },
+        "status": { "type": "string", "enum": ["submitted", "under_review", "approved", "rejected", "additional_info_required"] },
+        "reviewerNotes": { "type": "string", "maxLength": 500 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "entityType", "countryCode", "legalName", "documentType", "documentReference", "address", "status", "createdAt", "updatedAt"]
+    },
+    "ApiKeyRecord": {
+      "title": "ApiKeyRecord",
+      "description": "Developer API key metadata (hashed, never plaintext).",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "maxLength": 128 },
+        "name": { "type": "string", "maxLength": 80 },
+        "keyPrefix": { "type": "string", "maxLength": 24 },
+        "keyHash": { "type": "string", "maxLength": 128 },
+        "scopes": { "type": "array" },
+        "rateLimitPerMin": { "type": "integer" },
+        "revoked": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "name", "keyPrefix", "keyHash", "scopes", "rateLimitPerMin", "revoked", "createdAt"]
+    },
+    "WebhookEndpoint": {
+      "title": "WebhookEndpoint",
+      "description": "Customer webhook subscription endpoint.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "maxLength": 128 },
+        "url": { "type": "string", "maxLength": 300 },
+        "events": { "type": "array" },
+        "signingSecretPrefix": { "type": "string", "maxLength": 24 },
+        "active": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "url", "events", "signingSecretPrefix", "active", "createdAt"]
+    },
+    "TeamMember": {
+      "title": "TeamMember",
+      "description": "Customer workspace team member.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "maxLength": 128 },
+        "memberEmail": { "type": "string", "maxLength": 254 },
+        "role": { "type": "string", "enum": ["owner", "manager", "agent", "developer"] },
+        "status": { "type": "string", "enum": ["invited", "active", "revoked"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "memberEmail", "role", "status", "createdAt"]
+    },
+    "SupportTicket": {
+      "title": "SupportTicket",
+      "description": "Customer support ticket.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "maxLength": 128 },
+        "subject": { "type": "string", "maxLength": 180 },
+        "category": { "type": "string", "enum": ["provisioning", "billing", "verification", "porting", "api", "advertising", "seo", "general"] },
+        "priority": { "type": "string", "enum": ["low", "medium", "high", "urgent"] },
+        "status": { "type": "string", "enum": ["open", "in_progress", "resolved", "closed"] },
+        "assignedToUid": { "type": "string", "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "subject", "category", "priority", "status", "createdAt", "updatedAt"]
+    },
+    "SupportMessage": {
+      "title": "SupportMessage",
+      "description": "Message inside a support ticket.",
+      "type": "object",
+      "properties": {
+        "ticketOwnerId": { "type": "string", "maxLength": 128 },
+        "senderId": { "type": "string", "maxLength": 128 },
+        "senderRole": { "type": "string", "enum": ["customer", "support_agent"] },
+        "body": { "type": "string", "maxLength": 2000 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ticketOwnerId", "senderId", "senderRole", "body", "createdAt"]
+    },
+    "Notification": {
+      "title": "Notification",
+      "description": "In-app user notification.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "maxLength": 128 },
+        "title": { "type": "string", "maxLength": 140 },
+        "body": { "type": "string", "maxLength": 500 },
+        "category": { "type": "string", "enum": ["order", "billing", "security", "verification", "messaging", "porting", "advertising", "seo", "email"] },
+        "read": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "title", "body", "category", "read", "createdAt"]
+    },
+    "Coupon": {
+      "title": "Coupon",
+      "description": "Promotional discount coupon.",
+      "type": "object",
+      "properties": {
+        "code": { "type": "string", "maxLength": 32 },
+        "discountPercent": { "type": "integer" },
+        "active": { "type": "boolean" },
+        "maxUses": { "type": "integer" },
+        "usedCount": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["code", "discountPercent", "active", "maxUses", "usedCount", "createdAt"]
+    },
+    "AuditLog": {
+      "title": "AuditLog",
+      "description": "Immutable security and admin action log.",
+      "type": "object",
+      "properties": {
+        "actorUid": { "type": "string", "maxLength": 128 },
+        "actorEmail": { "type": "string", "maxLength": 254 },
+        "action": { "type": "string", "maxLength": 120 },
+        "targetType": { "type": "string", "maxLength": 64 },
+        "targetId": { "type": "string", "maxLength": 128 },
+        "details": { "type": "string", "maxLength": 500 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["actorUid", "actorEmail", "action", "targetType", "targetId", "details", "createdAt"]
+    },
+    "CreditAccount": {
+      "title": "CreditAccount",
+      "description": "User AI/SEO & usage credit wallet.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "maxLength": 128 },
+        "balance": { "type": "integer" },
+        "dailyLimit": { "type": "integer" },
+        "monthlyLimit": { "type": "integer" },
+        "usedToday": { "type": "integer" },
+        "usedThisMonth": { "type": "integer" },
+        "totalGranted": { "type": "integer" },
+        "flagged": { "type": "boolean" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "balance", "dailyLimit", "monthlyLimit", "usedToday", "usedThisMonth", "totalGranted", "flagged", "updatedAt"]
+    },
+    "CreditTransaction": {
+      "title": "CreditTransaction",
+      "description": "Immutable credit balance adjustment ledger entry.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "maxLength": 128 },
+        "actorUid": { "type": "string", "maxLength": 128 },
+        "delta": { "type": "integer" },
+        "balanceAfter": { "type": "integer" },
+        "type": { "type": "string", "enum": ["grant", "deduct", "usage", "trial", "purchase"] },
+        "reason": { "type": "string", "maxLength": 300 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "actorUid", "delta", "balanceAfter", "type", "reason", "createdAt"]
+    },
+    "Advertiser": {
+      "title": "Advertiser",
+      "description": "Self-service advertiser company profile.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "maxLength": 128 },
+        "companyName": { "type": "string", "maxLength": 160 },
+        "contactName": { "type": "string", "maxLength": 120 },
+        "contactEmail": { "type": "string", "maxLength": 254 },
+        "contactPhone": { "type": "string", "maxLength": 32 },
+        "websiteUrl": { "type": "string", "maxLength": 300 },
+        "logoUrl": { "type": "string", "maxLength": 400 },
+        "status": { "type": "string", "enum": ["active", "suspended"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "companyName", "contactName", "contactEmail", "websiteUrl", "status", "createdAt", "updatedAt"]
+    },
+    "AdPlacement": {
+      "title": "AdPlacement",
+      "description": "Configurable advertising slot and rate card entry.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 64 },
+        "name": { "type": "string", "maxLength": 120 },
+        "surface": { "type": "string", "enum": ["website", "mobile"] },
+        "positionKey": { "type": "string", "maxLength": 64 },
+        "description": { "type": "string", "maxLength": 300 },
+        "dailyPriceUsd": { "type": "number" },
+        "weeklyPriceUsd": { "type": "number" },
+        "monthlyPriceUsd": { "type": "number" },
+        "cpmPriceUsd": { "type": "number" },
+        "rotationMode": { "type": "string", "enum": ["equal", "priority", "weighted"] },
+        "active": { "type": "boolean" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "name", "surface", "positionKey", "dailyPriceUsd", "weeklyPriceUsd", "monthlyPriceUsd", "cpmPriceUsd", "rotationMode", "active", "updatedAt"]
+    },
+    "AdCampaign": {
+      "title": "AdCampaign",
+      "description": "Advertising campaign creative, schedule, payment, and tracking metrics.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "maxLength": 128 },
+        "advertiserId": { "type": "string", "maxLength": 128 },
+        "title": { "type": "string", "maxLength": 140 },
+        "description": { "type": "string", "maxLength": 400 },
+        "companyName": { "type": "string", "maxLength": 160 },
+        "placementId": { "type": "string", "maxLength": 64 },
+        "placementKey": { "type": "string", "maxLength": 64 },
+        "surface": { "type": "string", "enum": ["website", "mobile"] },
+        "mediaType": { "type": "string", "enum": ["image", "gif", "video"] },
+        "mediaUrl": { "type": "string", "maxLength": 500 },
+        "thumbnailUrl": { "type": "string", "maxLength": 500 },
+        "targetUrl": { "type": "string", "maxLength": 400 },
+        "billingModel": { "type": "string", "enum": ["daily", "weekly", "monthly", "cpm"] },
+        "durationUnits": { "type": "integer" },
+        "currency": { "type": "string", "enum": ["USD", "ETB"] },
+        "subtotal": { "type": "number" },
+        "discountAmount": { "type": "number" },
+        "taxAmount": { "type": "number" },
+        "totalAmount": { "type": "number" },
+        "cpmRate": { "type": "number" },
+        "cpmBudget": { "type": "number" },
+        "priority": { "type": "integer" },
+        "weight": { "type": "integer" },
+        "frequencyCap": { "type": "integer" },
+        "autoplay": { "type": "boolean" },
+        "muted": { "type": "boolean" },
+        "objectFit": { "type": "string", "enum": ["cover", "contain"] },
+        "targetCategories": { "type": "array" },
+        "status": { "type": "string", "enum": ["draft", "pending_payment", "paid", "pending_approval", "approved", "scheduled", "active", "paused", "rejected", "completed", "expired", "cancelled", "refunded"] },
+        "paymentMethod": { "type": "string", "maxLength": 40 },
+        "paymentReference": { "type": "string", "maxLength": 128 },
+        "impressions": { "type": "integer" },
+        "clicks": { "type": "integer" },
+        "videoStarts": { "type": "integer" },
+        "videoCompletions": { "type": "integer" },
+        "spendUsd": { "type": "number" },
+        "startAt": { "type": "string", "maxLength": 40 },
+        "endAt": { "type": "string", "maxLength": 40 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "advertiserId", "title", "companyName", "placementId", "placementKey", "surface", "mediaType", "mediaUrl", "targetUrl", "billingModel", "durationUnits", "currency", "subtotal", "discountAmount", "taxAmount", "totalAmount", "cpmRate", "cpmBudget", "priority", "weight", "frequencyCap", "autoplay", "muted", "objectFit", "targetCategories", "status", "paymentMethod", "impressions", "clicks", "videoStarts", "videoCompletions", "spendUsd", "startAt", "endAt", "createdAt", "updatedAt"]
+    },
+    "SeoProject": {
+      "title": "SeoProject",
+      "description": "User-owned website or mobile app SEO/ASO workspace.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "maxLength": 128 },
+        "domain": { "type": "string", "maxLength": 240 },
+        "siteName": { "type": "string", "maxLength": 140 },
+        "category": { "type": "string", "maxLength": 64 },
+        "targetAudience": { "type": "string", "maxLength": 240 },
+        "language": { "type": "string", "maxLength": 12 },
+        "titleTemplate": { "type": "string", "maxLength": 180 },
+        "metaDescription": { "type": "string", "maxLength": 320 },
+        "canonicalBaseUrl": { "type": "string", "maxLength": 300 },
+        "robotsPolicy": { "type": "string", "maxLength": 400 },
+        "sitemapEnabled": { "type": "boolean" },
+        "schemaType": { "type": "string", "maxLength": 64 },
+        "lastAuditSummary": { "type": "string", "maxLength": 600 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "domain", "siteName", "category", "language", "sitemapEnabled", "schemaType", "createdAt", "updatedAt"]
+    },
+    "SeoKeyword": {
+      "title": "SeoKeyword",
+      "description": "Tracked keyword & cluster item inside an SEO/ASO project.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "maxLength": 128 },
+        "projectId": { "type": "string", "maxLength": 128 },
+        "keyword": { "type": "string", "maxLength": 160 },
+        "cluster": { "type": "string", "maxLength": 100 },
+        "intent": { "type": "string", "enum": ["informational", "commercial", "transactional", "navigational"] },
+        "targetUrl": { "type": "string", "maxLength": 300 },
+        "notes": { "type": "string", "maxLength": 400 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "projectId", "keyword", "cluster", "intent", "createdAt", "updatedAt"]
+    },
+    "EmailTemplate": {
+      "title": "EmailTemplate",
+      "description": "Branded HTML transactional or marketing email template.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 64 },
+        "name": { "type": "string", "maxLength": 120 },
+        "category": { "type": "string", "enum": ["account", "business", "admin", "marketing"] },
+        "subject": { "type": "string", "maxLength": 200 },
+        "heading": { "type": "string", "maxLength": 200 },
+        "bodyText": { "type": "string", "maxLength": 4000 },
+        "ctaLabel": { "type": "string", "maxLength": 80 },
+        "ctaUrl": { "type": "string", "maxLength": 300 },
+        "placeholders": { "type": "array" },
+        "active": { "type": "boolean" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "name", "category", "subject", "heading", "bodyText", "placeholders", "active", "updatedAt"]
+    },
+    "EmailCampaign": {
+      "title": "EmailCampaign",
+      "description": "Admin-managed batch email marketing campaign.",
+      "type": "object",
+      "properties": {
+        "createdByUid": { "type": "string", "maxLength": 128 },
+        "name": { "type": "string", "maxLength": 140 },
+        "templateId": { "type": "string", "maxLength": 64 },
+        "subject": { "type": "string", "maxLength": 200 },
+        "segment": { "type": "string", "enum": ["all_subscribed", "verified_customers", "advertisers"] },
+        "status": { "type": "string", "enum": ["draft", "scheduled", "sending", "paused", "completed"] },
+        "recipientCount": { "type": "integer" },
+        "acceptedCount": { "type": "integer" },
+        "failedCount": { "type": "integer" },
+        "scheduledAt": { "type": "string", "maxLength": 40 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["createdByUid", "name", "templateId", "subject", "segment", "status", "recipientCount", "acceptedCount", "failedCount", "createdAt", "updatedAt"]
+    },
+    "EmailSubscriber": {
+      "title": "EmailSubscriber",
+      "description": "User email marketing consent and unsubscribe status.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "maxLength": 128 },
+        "email": { "type": "string", "maxLength": 254 },
+        "fullName": { "type": "string", "maxLength": 120 },
+        "marketingOptIn": { "type": "boolean" },
+        "unsubscribed": { "type": "boolean" },
+        "source": { "type": "string", "maxLength": 64 },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "email", "fullName", "marketingOptIn", "unsubscribed", "source", "updatedAt"]
+    },
+    "EmailLog": {
+      "title": "EmailLog",
+      "description": "Transactional or campaign email delivery event log.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "maxLength": 128 },
+        "recipientEmail": { "type": "string", "maxLength": 254 },
+        "templateId": { "type": "string", "maxLength": 64 },
+        "provider": { "type": "string", "maxLength": 64 },
+        "subject": { "type": "string", "maxLength": 200 },
+        "status": { "type": "string", "enum": ["queued", "accepted", "delivered", "bounced", "failed"] },
+        "providerMessage": { "type": "string", "maxLength": 400 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "recipientEmail", "templateId", "provider", "subject", "status", "createdAt"]
+    },
+    "AppRelease": {
+      "title": "AppRelease",
+      "description": "Multi-device native/PWA app installer metadata and checksum.",
+      "type": "object",
+      "properties": {
+        "platform": { "type": "string", "enum": ["android", "ios", "windows", "macos", "linux", "chromebook", "web"] },
+        "channel": { "type": "string", "enum": ["stable", "beta"] },
+        "version": { "type": "string", "maxLength": 32 },
+        "releaseDate": { "type": "string", "maxLength": 40 },
+        "fileName": { "type": "string", "maxLength": 160 },
+        "downloadUrl": { "type": "string", "maxLength": 500 },
+        "storeUrl": { "type": "string", "maxLength": 500 },
+        "fileSizeBytes": { "type": "integer" },
+        "minOsVersion": { "type": "string", "maxLength": 64 },
+        "sha256": { "type": "string", "maxLength": 128 },
+        "changelog": { "type": "string", "maxLength": 1000 },
+        "instructions": { "type": "string", "maxLength": 1000 },
+        "isLatest": { "type": "boolean" },
+        "isRecommended": { "type": "boolean" },
+        "published": { "type": "boolean" },
+        "downloadCount": { "type": "integer" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["platform", "channel", "version", "releaseDate", "fileSizeBytes", "minOsVersion", "isLatest", "isRecommended", "published", "downloadCount", "updatedAt"]
+    },
+    "PlatformSetting": {
+      "title": "PlatformSetting",
+      "description": "Non-secret global platform, pricing, currency, email, ad network, and RBAC settings.",
+      "type": "object",
+      "properties": {
+        "platformName": { "type": "string", "maxLength": 120 },
+        "maintenanceMode": { "type": "boolean" },
+        "registrationEnabled": { "type": "boolean" },
+        "etbExchangeRate": { "type": "number" },
+        "adTaxPercent": { "type": "number" },
+        "freeTrialCredits": { "type": "integer" },
+        "creditCostAiSearch": { "type": "integer" },
+        "creditCostSeoAudit": { "type": "integer" },
+        "activeEmailProvider": { "type": "string", "enum": ["gmail_smtp", "brevo", "sendgrid", "mailgun", "amazon_ses", "resend", "custom_smtp"] },
+        "emailFromName": { "type": "string", "maxLength": 120 },
+        "emailFromAddress": { "type": "string", "maxLength": 254 },
+        "emailReplyTo": { "type": "string", "maxLength": 254 },
+        "smtpHost": { "type": "string", "maxLength": 160 },
+        "smtpPort": { "type": "integer" },
+        "smtpEncryption": { "type": "string", "enum": ["tls", "ssl", "starttls"] },
+        "adsenseClientId": { "type": "string", "maxLength": 100 },
+        "adManagerNetworkCode": { "type": "string", "maxLength": 100 },
+        "admobAppId": { "type": "string", "maxLength": 100 },
+        "externalAdsEnabled": { "type": "boolean" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["platformName", "maintenanceMode", "registrationEnabled", "etbExchangeRate", "adTaxPercent", "freeTrialCredits", "creditCostAiSearch", "creditCostSeoAudit", "activeEmailProvider", "emailFromName", "emailFromAddress", "externalAdsEnabled", "updatedAt"]
+    },
+    "Announcement": {
+      "title": "Announcement",
+      "description": "Admin-authored platform announcement banner.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string", "maxLength": 140 },
+        "body": { "type": "string", "maxLength": 500 },
+        "severity": { "type": "string", "enum": ["info", "warning", "critical"] },
+        "active": { "type": "boolean" },
+        "createdByUid": { "type": "string", "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["title", "body", "severity", "active", "createdByUid", "createdAt", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/admins/{adminId}": {
+      "schema": { "$ref": "#/entities/AdminRole" },
+      "description": "Authorized admin accounts."
+    },
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Non-PII operational customer profile."
+    },
+    "/users/{userId}/private/info": {
+      "schema": { "$ref": "#/entities/UserPrivateInfo" },
+      "description": "PII-isolated private user contact and compliance record."
+    },
+    "/countries/{countryCode}": {
+      "schema": { "$ref": "#/entities/Country" },
+      "description": "Supported countries and regulatory indicators."
+    },
+    "/providers/{providerId}": {
+      "schema": { "$ref": "#/entities/TelecomProvider" },
+      "description": "Telecom provider public health and sandbox status."
+    },
+    "/phoneNumbers/{numberId}": {
+      "schema": { "$ref": "#/entities/PhoneNumber" },
+      "description": "Purchased virtual phone numbers."
+    },
+    "/orders/{orderId}": {
+      "schema": { "$ref": "#/entities/NumberOrder" },
+      "description": "Number purchase orders."
+    },
+    "/invoices/{invoiceId}": {
+      "schema": { "$ref": "#/entities/Invoice" },
+      "description": "Customer billing invoices."
+    },
+    "/subscriptions/{subId}": {
+      "schema": { "$ref": "#/entities/Subscription" },
+      "description": "Customer subscription records."
+    },
+    "/smsMessages/{messageId}": {
+      "schema": { "$ref": "#/entities/SmsMessage" },
+      "description": "SMS/MMS messaging logs."
+    },
+    "/callRecords/{callId}": {
+      "schema": { "$ref": "#/entities/CallRecord" },
+      "description": "Voice call logs and voicemails."
+    },
+    "/portingRequests/{portId}": {
+      "schema": { "$ref": "#/entities/PortingRequest" },
+      "description": "Number porting requests."
+    },
+    "/verifications/{verificationId}": {
+      "schema": { "$ref": "#/entities/VerificationRequest" },
+      "description": "Customer KYC/business verification requests."
+    },
+    "/apiKeys/{keyId}": {
+      "schema": { "$ref": "#/entities/ApiKeyRecord" },
+      "description": "Hashed developer API keys."
+    },
+    "/webhooks/{webhookId}": {
+      "schema": { "$ref": "#/entities/WebhookEndpoint" },
+      "description": "Customer webhook endpoints."
+    },
+    "/teamMembers/{memberId}": {
+      "schema": { "$ref": "#/entities/TeamMember" },
+      "description": "Customer team members."
+    },
+    "/supportTickets/{ticketId}": {
+      "schema": { "$ref": "#/entities/SupportTicket" },
+      "description": "Customer support tickets."
+    },
+    "/supportTickets/{ticketId}/messages/{messageId}": {
+      "schema": { "$ref": "#/entities/SupportMessage" },
+      "description": "Messages belonging to a support ticket."
+    },
+    "/notifications/{notifId}": {
+      "schema": { "$ref": "#/entities/Notification" },
+      "description": "In-app notifications."
+    },
+    "/coupons/{couponId}": {
+      "schema": { "$ref": "#/entities/Coupon" },
+      "description": "Promotional discount codes."
+    },
+    "/auditLogs/{logId}": {
+      "schema": { "$ref": "#/entities/AuditLog" },
+      "description": "Immutable administrative and security audit trail."
+    },
+    "/creditAccounts/{userId}": {
+      "schema": { "$ref": "#/entities/CreditAccount" },
+      "description": "Customer AI & SEO credit balances and limits."
+    },
+    "/creditTransactions/{txId}": {
+      "schema": { "$ref": "#/entities/CreditTransaction" },
+      "description": "Immutable ledger of credit grants, deductions, and usage."
+    },
+    "/advertisers/{advertiserId}": {
+      "schema": { "$ref": "#/entities/Advertiser" },
+      "description": "Self-service advertiser company profiles."
+    },
+    "/adPlacements/{placementId}": {
+      "schema": { "$ref": "#/entities/AdPlacement" },
+      "description": "Website and mobile ad placement slots and rates."
+    },
+    "/adCampaigns/{campaignId}": {
+      "schema": { "$ref": "#/entities/AdCampaign" },
+      "description": "Advertising campaigns, creatives, schedules, and analytics."
+    },
+    "/seoProjects/{projectId}": {
+      "schema": { "$ref": "#/entities/SeoProject" },
+      "description": "SEO and ASO projects owned by users."
+    },
+    "/seoKeywords/{keywordId}": {
+      "schema": { "$ref": "#/entities/SeoKeyword" },
+      "description": "Tracked SEO/ASO keywords and clusters."
+    },
+    "/emailTemplates/{templateId}": {
+      "schema": { "$ref": "#/entities/EmailTemplate" },
+      "description": "Admin-managed branded transactional & promotional email templates."
+    },
+    "/emailCampaigns/{campaignId}": {
+      "schema": { "$ref": "#/entities/EmailCampaign" },
+      "description": "Admin email marketing campaigns."
+    },
+    "/emailSubscribers/{subscriberId}": {
+      "schema": { "$ref": "#/entities/EmailSubscriber" },
+      "description": "Email marketing opt-in and unsubscribe preferences."
+    },
+    "/emailLogs/{logId}": {
+      "schema": { "$ref": "#/entities/EmailLog" },
+      "description": "Email delivery logs."
+    },
+    "/appReleases/{releaseId}": {
+      "schema": { "$ref": "#/entities/AppRelease" },
+      "description": "Multi-platform installer packages and store links."
+    },
+    "/platformSettings/{settingId}": {
+      "schema": { "$ref": "#/entities/PlatformSetting" },
+      "description": "Global non-secret platform, email, currency, and ad network configuration."
+    },
+    "/announcements/{announcementId}": {
+      "schema": { "$ref": "#/entities/Announcement" },
+      "description": "Platform announcements authored by administrators."
+    }
+  }
+}

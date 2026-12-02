@@ -1,0 +1,6 @@
+{
+  "name": "Global Number Hub",
+  "description": "International virtual phone number marketplace to discover, purchase, activate, configure, and manage virtual numbers worldwide.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

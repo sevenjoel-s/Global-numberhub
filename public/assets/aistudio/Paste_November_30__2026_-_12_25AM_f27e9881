@@ -1,0 +1,1272 @@
+# MASTER PROMPT: GLOBAL NUMBER HUB
+## International Virtual Phone Number Marketplace
+
+### 1. PROJECT OVERVIEW
+
+Build a complete, professional, production-ready international virtual phone number marketplace named **Global Number Hub**.
+
+The platform must allow individuals, startups, businesses, and developers to discover, purchase, activate, configure, and manage international virtual phone numbers through authorized telecom providers.
+
+This must be a REAL full-stack application, not a static website, UI-only demo, or frontend prototype.
+
+Every feature must have a functional frontend, backend logic, database integration, API integration, validation, error handling, and appropriate user permissions.
+
+The platform must be designed for international customers and support future expansion into additional countries, telecom providers, payment providers, and communication services.
+
+**Brand tagline:** Connect Globally with Virtual Phone Numbers.
+
+### 2. BRAND IDENTITY AND DESIGN SYSTEM
+
+Use the following official brand identity consistently throughout the website.
+
+- Navy Blue: #0B2D6B
+- Gold: #F4B400
+- Sky Blue: #1E90FF
+- White: #FFFFFF
+
+Design direction:
+- Premium international technology brand.
+- Modern SaaS marketplace design.
+- Professional telecommunications identity.
+- Premium glassmorphism elements.
+- Beautiful gradients and subtle shadows.
+- Smooth animations and micro-interactions.
+- Clean typography and professional spacing.
+- Consistent rounded cards and buttons.
+- Light mode and dark mode.
+- Fully responsive layouts.
+
+Use the Global Number Hub logo featuring a globe, telephone handset, and gold orbital element.
+
+Create a consistent visual system for:
+- Website logo.
+- Favicon.
+- Mobile app icon.
+- Dashboard logo.
+- Loading screen.
+- Email templates.
+- Invoice templates.
+- Social media branding.
+
+Avoid excessive animations, clutter, and unnecessary visual effects. Prioritize readability, accessibility, speed, and trust.
+
+### 3. TECHNOLOGY ARCHITECTURE
+
+Use a modern, maintainable full-stack architecture.
+
+Frontend:
+- Next.js.
+- React.
+- TypeScript.
+- Tailwind CSS.
+- Framer Motion.
+- Reusable component architecture.
+- Responsive navigation.
+- Accessible forms and interfaces.
+
+Backend:
+- Node.js.
+- NestJS or a well-structured Next.js backend.
+- REST API.
+- WebSocket support for real-time events.
+- Background job processing.
+- Secure webhook handling.
+
+Database:
+- PostgreSQL.
+- Prisma ORM.
+- Redis for caching and temporary data.
+- Secure object storage for documents.
+
+Infrastructure:
+- Docker.
+- Cloud deployment.
+- CDN.
+- Automated backups.
+- Monitoring.
+- Error tracking.
+- CI/CD deployment pipeline.
+
+Use a modular architecture so additional telecom providers and payment gateways can be added without rewriting the application.
+
+### 4. COMPLETE WEBSITE STRUCTURE
+
+Create the following public pages:
+
+1. Home
+2. Marketplace
+3. Browse Countries
+4. Browse Number Types
+5. Pricing
+6. How It Works
+7. Business Solutions
+8. Developer API
+9. Documentation
+10. About Us
+11. Contact Us
+12. Help Center
+13. Frequently Asked Questions
+14. Blog and News
+15. Login
+16. Register
+17. Forgot Password
+18. Privacy Policy
+19. Terms and Conditions
+20. Acceptable Use Policy
+21. Refund Policy
+22. Cookie Policy
+23. Telecom Compliance Information
+
+All pages must have working navigation and appropriate content.
+
+### 5. HOMEPAGE
+
+Build a premium homepage with the following sections.
+
+**Navigation bar:**
+- Global Number Hub logo.
+- Home.
+- Marketplace.
+- Countries.
+- Pricing.
+- Business.
+- Developers.
+- Help Center.
+- Login.
+- Get Started.
+
+Add a country/language selector and user account menu.
+
+**Hero section:**
+
+Headline:
+
+BUY VIRTUAL PHONE NUMBERS FROM AROUND THE WORLD
+
+Subtitle:
+
+Discover, purchase, and manage international virtual phone numbers through trusted telecommunications providers.
+
+Buttons:
+- Browse Numbers.
+- Explore Pricing.
+- Create Free Account.
+
+Visual elements:
+- Interactive world map.
+- Global communication network.
+- Animated globe.
+- Country flags.
+- Floating phone and messaging icons.
+- Premium product dashboard preview.
+
+**Country search section:**
+
+Create an interactive country selector with:
+- Search by country name.
+- Country flag.
+- International dialing code.
+- Available number count.
+- Starting price where available.
+- Supported features.
+
+**Popular countries:**
+
+United States, United Kingdom, Canada, Germany, France, Australia, Japan, Singapore, UAE, South Africa, India, Brazil, Mexico, Italy, and Spain.
+
+Only display real inventory returned by connected providers.
+
+**How it works:**
+
+1. Choose a country.
+2. Select a number.
+3. Complete verification if required.
+4. Purchase your number.
+5. Activate and configure services.
+6. Manage everything from your dashboard.
+
+**Additional homepage sections:**
+- Popular numbers.
+- Business solutions.
+- International coverage.
+- Why choose Global Number Hub?
+- Telecom provider partners.
+- Developer API introduction.
+- Customer testimonials (only genuine reviews).
+- Pricing preview.
+- FAQ.
+- Final call to action.
+- Professional footer.
+
+### 6. INTERNATIONAL NUMBER MARKETPLACE
+
+Create a powerful searchable marketplace.
+
+Search and filter numbers by:
+
+- Country.
+- State or region.
+- City.
+- Area code.
+- International dialing code.
+- Number type.
+- Monthly price.
+- Setup fee.
+- Voice support.
+- SMS support.
+- MMS support.
+- Provider.
+- Availability.
+
+Number categories:
+
+- Local numbers.
+- Toll-free numbers.
+- National numbers.
+- Mobile numbers where supported.
+- Business numbers.
+- Vanity numbers.
+- Voice-enabled numbers.
+- SMS-enabled numbers.
+
+Every number listing must display:
+
+- Number or appropriately masked number.
+- Country flag.
+- Country and region.
+- Number type.
+- Monthly price.
+- Setup fee.
+- Available features.
+- Provider.
+- Availability status.
+- Purchase button.
+
+Add sorting:
+- Lowest price.
+- Highest price.
+- Most popular.
+- Newest.
+- Best feature match.
+
+Implement pagination or infinite scrolling.
+
+The marketplace must retrieve live inventory through provider APIs. Never display invented inventory or pretend that unavailable numbers are purchasable.
+
+### 7. NUMBER DETAILS AND PURCHASE
+
+Each number must have a dedicated details view.
+
+Display:
+- Full number when permitted.
+- Country.
+- Region.
+- Number type.
+- Monthly rental fee.
+- Setup fee.
+- Supported services.
+- Carrier restrictions.
+- Renewal conditions.
+- Identity requirements.
+- Provider information.
+- Cancellation policy.
+
+Purchase workflow:
+
+1. User selects a number.
+2. Backend checks availability again.
+3. User reviews the price and terms.
+4. User completes required verification.
+5. User selects a payment method.
+6. Payment is securely processed.
+7. Backend requests provisioning from the telecom provider.
+8. Provider confirms provisioning.
+9. Number appears in the user's dashboard.
+10. Confirmation email and receipt are generated.
+
+Use secure transaction handling, idempotency keys, and order-state management to prevent duplicate purchases.
+
+Possible order statuses:
+- Pending.
+- Awaiting Verification.
+- Payment Processing.
+- Provisioning.
+- Active.
+- Failed.
+- Cancelled.
+- Refunded.
+
+Never mark a number active merely because payment succeeded. Activation must depend on confirmed provider provisioning.
+
+### 8. AI SMART NUMBER SEARCH
+
+Create an AI-powered search assistant.
+
+Users can enter natural-language requests such as:
+
+"Find an affordable US business number with voice and SMS support."
+
+"Show me London numbers under $15 per month."
+
+"I need a Canadian number for my customer support team."
+
+The AI should understand:
+- Country.
+- Region.
+- Budget.
+- Number type.
+- Business purpose.
+- Required communication features.
+
+The AI should search actual marketplace inventory and recommend matching numbers.
+
+Include:
+- Natural-language search.
+- Smart filters.
+- Personalized recommendations.
+- Price comparisons.
+- Feature explanations.
+- Search history.
+- Suggested alternatives.
+
+Important: AI must never invent prices, number availability, telecom capabilities, or regulatory eligibility. It must rely on verified provider data.
+
+### 9. CUSTOMER AUTHENTICATION
+
+Implement a complete authentication system.
+
+Features:
+- Email registration.
+- Email verification.
+- Secure login.
+- Google authentication.
+- Apple authentication.
+- Microsoft authentication.
+- Password reset.
+- Two-factor authentication.
+- Session management.
+- Device management.
+- Logout from all devices.
+
+Use secure password hashing, secure cookies, CSRF protection where applicable, and rate limiting.
+
+### 10. CUSTOMER DASHBOARD
+
+Create a professional customer dashboard.
+
+Dashboard overview:
+- Total purchased numbers.
+- Active numbers.
+- Pending orders.
+- Monthly spending.
+- Upcoming renewals.
+- Recent transactions.
+- Recent activity.
+- Usage summary.
+
+Dashboard navigation:
+
+1. Overview.
+2. My Numbers.
+3. Buy Numbers.
+4. SMS Messages.
+5. Call History.
+6. Call Settings.
+7. Voicemail.
+8. Usage Analytics.
+9. Billing.
+10. Invoices.
+11. Subscriptions.
+12. Team Members.
+13. API Management.
+14. Notifications.
+15. Verification.
+16. Support Tickets.
+17. Account Settings.
+
+Each section must have its own functional interface and backend integration.
+
+### 11. NUMBER MANAGEMENT
+
+Allow customers to:
+
+- View all purchased numbers.
+- View activation status.
+- Configure supported services.
+- Renew subscriptions.
+- Cancel subscriptions.
+- Request number release.
+- Configure call forwarding.
+- Set business hours.
+- Configure voicemail.
+- View number-specific pricing.
+- Review usage.
+- View provider information.
+- Submit support requests.
+
+Prevent unauthorized access to numbers belonging to other users.
+
+### 12. SMS AND MESSAGING CENTER
+
+Build a messaging interface for numbers with provider-confirmed messaging support.
+
+Features:
+- Incoming SMS.
+- Outgoing SMS where permitted.
+- MMS where supported.
+- Conversation history.
+- Message timestamps.
+- Sender and recipient information.
+- Delivery status.
+- Message search.
+- Unread message indicators.
+- Notifications.
+- Exportable message records where legally permitted.
+
+Use secure provider webhooks to receive real-time messaging events.
+
+Support message statuses:
+- Queued.
+- Sending.
+- Sent.
+- Delivered.
+- Failed.
+- Received.
+
+Implement opt-in requirements, consent management, messaging restrictions, anti-spam controls, and country-specific messaging rules.
+
+Do not advertise guaranteed compatibility with third-party OTP or account verification services. Clearly explain that some platforms block virtual numbers or restrict their use.
+
+### 13. VOICE AND CALL MANAGEMENT
+
+Build a professional cloud telephony management interface.
+
+Where supported by the connected provider, implement:
+
+- Incoming calls.
+- Outgoing calls.
+- Call forwarding.
+- Call routing.
+- Call history.
+- Missed calls.
+- Call duration.
+- Voicemail.
+- IVR.
+- Business hours.
+- Call queues.
+- Team routing.
+- Call recording.
+- Call notifications.
+
+Call recording must include appropriate consent and legal compliance controls.
+
+Provide configuration screens for each supported feature.
+
+Never display a feature as enabled unless the provider confirms that it is available and configured.
+
+### 14. NUMBER PORTING
+
+Build a number portability module.
+
+Features:
+- Submit port-in requests.
+- Enter existing number information.
+- Upload required documents.
+- Track porting progress.
+- Display verification status.
+- Receive status notifications.
+- Display rejection reasons.
+- Submit additional documents.
+
+Support porting only for eligible numbers and countries through participating providers.
+
+### 15. PAYMENT AND BILLING SYSTEM
+
+Build a real payment system.
+
+Payment architecture must support configurable payment integrations such as:
+
+- Stripe.
+- PayPal.
+- Apple Pay through supported processors.
+- Google Pay through supported processors.
+- Additional locally supported payment providers.
+- Other authorized payment gateways.
+
+Do not assume every payment provider is available in every country.
+
+Features:
+- Secure checkout.
+- One-time payments.
+- Recurring subscriptions.
+- Automatic renewal.
+- Saved payment methods through tokenized providers.
+- Payment history.
+- Refund requests.
+- Failed payment recovery.
+- Tax calculation.
+- Discount codes.
+- Promotional credits.
+- Downloadable invoices.
+- Billing notifications.
+
+Use verified payment webhooks as the source of truth for payment status.
+
+Never store raw card numbers or CVV information.
+
+### 16. SUBSCRIPTION MANAGEMENT
+
+Create subscription plans.
+
+**FREE / TRIAL**
+- Limited dashboard access.
+- Marketplace browsing.
+- Trial only when supported by business policy and provider agreements.
+
+**STARTER**
+- Individual number management.
+- Basic messaging and calling features where supported.
+- Standard support.
+
+**BUSINESS**
+- Multiple numbers.
+- Team management.
+- Advanced call configuration.
+- Usage analytics.
+- Priority support.
+
+**PROFESSIONAL**
+- Advanced routing.
+- Expanded team permissions.
+- Developer API access.
+- Advanced reporting.
+
+**ENTERPRISE**
+- Custom number packages.
+- Custom integrations.
+- Higher usage allowances subject to provider limits.
+- Dedicated support.
+- Enterprise reporting.
+
+Make plans configurable from the admin dashboard.
+
+Display actual prices, limits, included services, and additional usage charges. Do not invent plan benefits that the business cannot deliver.
+
+### 17. BUSINESS VERIFICATION AND COMPLIANCE
+
+Create a verification center.
+
+Support:
+- Email verification.
+- Phone verification.
+- Government identification uploads.
+- Business registration documents.
+- Business address verification.
+- Additional carrier-required documents.
+
+Verification workflow:
+- Not Submitted.
+- Submitted.
+- Under Review.
+- Approved.
+- Rejected.
+- Additional Information Required.
+
+Build secure document storage, restricted administrative access, retention policies, and audit logs.
+
+Only request documents required by the applicable provider or law.
+
+Implement country-specific eligibility and regulatory requirements before allowing number purchases.
+
+### 18. AI CUSTOMER SUPPORT
+
+Create an AI support assistant named:
+
+**Global Number Hub Assistant**
+
+It should help users with:
+- Finding numbers.
+- Understanding pricing.
+- Choosing number types.
+- Understanding supported features.
+- Account troubleshooting.
+- Billing questions.
+- Subscription questions.
+- Number activation.
+- Porting guidance.
+- API documentation.
+- Provider restrictions.
+
+The AI assistant should have access only to information that the authenticated user is authorized to see.
+
+Include:
+- Chat interface.
+- Conversation history.
+- Suggested questions.
+- Human support escalation.
+- Support ticket creation.
+
+Never let AI independently approve identity verification, issue refunds, or change ownership of phone numbers.
+
+### 19. AI ANALYTICS AND REPORTING
+
+Create an analytics dashboard displaying:
+
+- Incoming calls.
+- Outgoing calls.
+- Missed calls.
+- Call duration.
+- SMS volume.
+- Message delivery rates.
+- Number usage.
+- Monthly expenses.
+- Spending trends.
+- Geographic usage.
+- Peak activity times.
+
+Include:
+- Interactive charts.
+- Date filters.
+- Number filters.
+- Export to CSV.
+- PDF reports.
+
+Use actual usage data from providers.
+
+AI insights may summarize usage trends and recommend cost-saving opportunities based on real data.
+
+### 20. DEVELOPER API PLATFORM
+
+Create a complete developer portal.
+
+Features:
+- API registration.
+- API key generation.
+- API key revocation.
+- API usage dashboard.
+- API documentation.
+- SDK downloads.
+- Code examples.
+- Webhook configuration.
+- Rate limits.
+- Error logs.
+- Usage billing.
+
+Provide API endpoints for:
+
+- Search available numbers.
+- Retrieve number details.
+- Purchase numbers.
+- Retrieve purchased numbers.
+- Release eligible numbers.
+- Retrieve SMS messages.
+- Send supported messages.
+- Configure supported call routing.
+- Retrieve call history.
+- Retrieve usage reports.
+- Manage subscriptions.
+
+Implement:
+- API authentication.
+- Permission scopes.
+- Rate limiting.
+- Request validation.
+- Idempotency.
+- Versioning.
+- Webhook signature verification.
+- Developer sandbox environment.
+
+Provide practical examples using JavaScript, Python, and cURL.
+
+### 21. ADMINISTRATOR DASHBOARD
+
+Build a complete administrative control center.
+
+Admin overview:
+- Total users.
+- Active customers.
+- Active numbers.
+- Pending orders.
+- Total revenue.
+- Monthly recurring revenue.
+- Provider health.
+- Failed provisioning requests.
+- Pending verifications.
+- Support tickets.
+
+Admin modules:
+
+**User Management**
+- View customers.
+- Search users.
+- Suspend accounts.
+- Manage roles.
+- Review customer activity.
+- Manage verification status.
+
+**Telecom Provider Management**
+- Add providers.
+- Configure API credentials securely.
+- Enable or disable providers.
+- Monitor provider status.
+- View API errors.
+- Configure country availability.
+
+**Number Inventory**
+- Sync provider inventory.
+- Review number availability.
+- Manage product listings.
+- Configure pricing rules.
+- View provisioning status.
+
+**Order Management**
+- View all orders.
+- Review failed orders.
+- Monitor provisioning.
+- Manage cancellations.
+- Process authorized refunds.
+
+**Payment Management**
+- View transactions.
+- Review payment failures.
+- Reconcile payment records.
+- Manage invoices.
+- Monitor recurring billing.
+
+**Verification Management**
+- Review submissions.
+- Approve or reject documents.
+- Request additional information.
+- Record review decisions.
+
+**Additional Admin Modules**
+- Subscription management.
+- Support tickets.
+- Coupons and promotions.
+- Website content management.
+- Blog management.
+- Email templates.
+- Notifications.
+- API management.
+- Analytics.
+- Audit logs.
+- Security settings.
+- System settings.
+
+Implement role-based access control for:
+- Super Admin.
+- Admin.
+- Finance Manager.
+- Support Agent.
+- Verification Officer.
+- Technical Manager.
+
+Sensitive administrative actions must be logged.
+
+### 22. TELECOM PROVIDER INTEGRATIONS
+
+Create a modular telecom integration layer.
+
+Potential providers:
+
+- Twilio.
+- Vonage.
+- Sinch.
+- Telnyx.
+- Bird (formerly MessageBird).
+- Plivo.
+
+Implement provider adapters for:
+- Number inventory.
+- Number search.
+- Number purchasing.
+- Number provisioning.
+- Number release.
+- Messaging.
+- Voice.
+- Call forwarding.
+- Usage reporting.
+- Number porting.
+- Webhooks.
+
+Each provider must have its own integration module.
+
+Create a unified internal data model so the frontend does not depend on the specific provider's API format.
+
+Requirements:
+- Secure API credential storage.
+- Environment-based configuration.
+- Provider health checks.
+- API retry policies.
+- Timeout handling.
+- Webhook verification.
+- Error logging.
+- Provider fallback where legally and technically possible.
+
+Never use fake provider integrations. If credentials are missing, display a clear configuration status and provide a sandbox or development mode.
+
+### 23. DATABASE DESIGN
+
+Create a normalized PostgreSQL database with suitable indexes and foreign keys.
+
+Required entities:
+
+- users
+- user_profiles
+- roles
+- permissions
+- user_sessions
+- verification_requests
+- verification_documents
+- countries
+- regions
+- telecom_providers
+- provider_credentials
+- provider_inventory
+- phone_numbers
+- number_features
+- number_orders
+- provisioning_jobs
+- subscriptions
+- subscription_items
+- payments
+- refunds
+- invoices
+- usage_records
+- sms_messages
+- sms_conversations
+- call_records
+- call_routing_rules
+- voicemail_records
+- porting_requests
+- teams
+- team_members
+- api_keys
+- api_logs
+- webhooks
+- support_tickets
+- support_messages
+- notifications
+- coupons
+- audit_logs
+- system_settings
+
+Include:
+- UUID primary keys.
+- Created and updated timestamps.
+- Appropriate indexes.
+- Database constraints.
+- Transaction management.
+- Soft deletion where appropriate.
+- Data retention policies.
+
+Never expose provider credentials, private customer documents, or sensitive information through public APIs.
+
+### 24. NOTIFICATIONS AND EMAIL SYSTEM
+
+Create automated email and in-app notifications for:
+
+- Account registration.
+- Email verification.
+- Password reset.
+- Purchase confirmation.
+- Number activation.
+- Provisioning failures.
+- Payment confirmation.
+- Payment failure.
+- Upcoming renewals.
+- Subscription cancellation.
+- Identity verification.
+- Porting updates.
+- Support responses.
+- Security alerts.
+
+Support configurable SMTP or transactional email services.
+
+Design professional branded email templates using Global Number Hub colors and logo.
+
+### 25. SECURITY AND FRAUD PREVENTION
+
+Security is a critical requirement.
+
+Implement:
+- HTTPS.
+- TLS encryption.
+- Secure password hashing.
+- Two-factor authentication.
+- Role-based permissions.
+- API authentication.
+- Rate limiting.
+- Input validation.
+- SQL injection prevention.
+- XSS protection.
+- CSRF protection where applicable.
+- Secure file uploads.
+- Webhook signature verification.
+- Audit logging.
+- Encrypted sensitive data.
+- Secret management.
+- Automated backups.
+- Security monitoring.
+- Suspicious activity detection.
+- Account protection.
+- Payment fraud controls.
+
+Add anti-abuse systems for:
+- Bulk number acquisition.
+- Spam messaging.
+- Unauthorized automation.
+- Fraudulent accounts.
+- Unauthorized resale.
+- Unlawful communication.
+- Attempts to evade telecom restrictions.
+
+Provide account suspension and investigation workflows.
+
+### 26. LEGAL AND TELECOM COMPLIANCE
+
+Build compliance into the product architecture.
+
+Requirements:
+- GDPR and applicable privacy regulations.
+- Applicable telecom regulations in each supported country.
+- Carrier terms and conditions.
+- KYC requirements where applicable.
+- Messaging consent and anti-spam rules.
+- Caller ID and number-use restrictions.
+- Data retention requirements.
+- Call recording consent.
+- Customer data access and deletion requests.
+- Lawful use policies.
+
+Prevent prohibited uses, including fraud, impersonation, spam, harassment, and unauthorized account verification bypass.
+
+Clearly disclose that virtual number availability and capabilities vary by country, provider, and regulatory requirements.
+
+### 27. RESPONSIVE WEB APPLICATION AND PWA
+
+The website must work properly on:
+
+- Desktop computers.
+- Laptops.
+- Tablets.
+- Android phones.
+- iPhones.
+- Different screen sizes and browsers.
+
+Create a Progressive Web App experience with:
+- Installable application support.
+- App manifest.
+- App icons.
+- Responsive navigation.
+- Fast loading.
+- Mobile-friendly dashboards.
+- Push notifications where supported.
+
+The PWA must connect to the same secure backend and database as the website.
+
+### 28. INTERNATIONALIZATION
+
+Prepare the platform for international expansion.
+
+Support:
+- English initially.
+- Amharic.
+- Arabic.
+- French.
+- Spanish.
+- Additional languages later.
+
+Include:
+- Currency display.
+- Country-specific pricing.
+- Time zones.
+- Date formats.
+- Country flags.
+- International phone number formatting.
+
+Store financial amounts in appropriate currency-specific formats and use reliable exchange-rate data if currency conversion is offered.
+
+### 29. PERFORMANCE AND SCALABILITY
+
+Implement:
+- Server-side rendering where beneficial.
+- Optimized images.
+- Lazy loading.
+- Database query optimization.
+- Redis caching.
+- Background jobs.
+- Queue management.
+- CDN delivery.
+- API pagination.
+- Efficient search.
+- Database connection pooling.
+- Horizontal scaling.
+- Error monitoring.
+- System health monitoring.
+
+The system should be designed to support growth in customers, numbers, providers, transactions, and API traffic.
+
+### 30. TESTING AND QUALITY ASSURANCE
+
+Create automated tests for:
+
+- User registration.
+- Authentication.
+- Password recovery.
+- Marketplace search.
+- Number availability.
+- Checkout.
+- Payment webhooks.
+- Number provisioning.
+- Subscription renewals.
+- Messaging.
+- Call configuration.
+- Admin permissions.
+- API authentication.
+- Security restrictions.
+
+Use:
+- Unit testing.
+- Integration testing.
+- End-to-end testing.
+- API testing.
+- Database testing.
+- Responsive UI testing.
+
+Test provider failure scenarios, duplicate webhooks, delayed payments, expired sessions, failed provisioning, and unavailable inventory.
+
+Never use real customer payments or actual telecom purchases in automated tests without a specifically controlled test environment.
+
+### 31. DEPLOYMENT AND PRODUCTION CONFIGURATION
+
+Prepare the complete project for deployment.
+
+Include:
+- Production environment configuration.
+- Development environment configuration.
+- Environment variable examples.
+- Docker configuration.
+- Database migration scripts.
+- Seed data for development.
+- CI/CD configuration.
+- Production build.
+- Logging.
+- Monitoring.
+- Backups.
+- Domain configuration.
+- SSL setup.
+- Deployment documentation.
+
+Suggested deployment options:
+- Vercel for the Next.js frontend.
+- AWS, Google Cloud, or Azure for backend services.
+- Managed PostgreSQL.
+- Redis hosting.
+- Cloud object storage.
+
+Do not put private API keys in frontend code or commit secrets to source control.
+
+### 32. REQUIRED ENVIRONMENT VARIABLES
+
+Create a documented .env.example file containing placeholders for:
+
+- DATABASE_URL
+- REDIS_URL
+- AUTH_SECRET
+- GOOGLE_CLIENT_ID
+- GOOGLE_CLIENT_SECRET
+- EMAIL_PROVIDER_API_KEY
+- STORAGE_ACCESS_KEY
+- STORAGE_SECRET_KEY
+- STRIPE_SECRET_KEY
+- STRIPE_WEBHOOK_SECRET
+- TWILIO_ACCOUNT_SID
+- TWILIO_AUTH_TOKEN
+- VONAGE_API_KEY
+- VONAGE_API_SECRET
+- TELNYX_API_KEY
+- SINCH_API_TOKEN
+
+Add additional variables for other integrations as necessary.
+
+All credentials must be supplied by the project owner through secure environment configuration. Never hardcode credentials or fabricate successful connections.
+
+### 33. USER EXPERIENCE REQUIREMENTS
+
+The entire platform must feel like a premium international SaaS product.
+
+Create:
+- Beautiful loading states.
+- Skeleton loaders.
+- Empty states.
+- Success notifications.
+- Error messages.
+- Confirmation dialogs.
+- Search suggestions.
+- Responsive data tables.
+- Interactive charts.
+- Accessible forms.
+- Clear pricing displays.
+- Consistent navigation.
+- Helpful onboarding.
+- Professional dashboards.
+
+Every button must perform its intended action.
+
+Every form must validate input.
+
+Every page must have working navigation.
+
+Never create decorative buttons that do nothing.
+
+Never show fake transactions, fake customers, fake reviews, or fake number inventory as real business data.
+
+### 34. IMPLEMENTATION INSTRUCTIONS FOR GOOGLE AI STUDIO
+
+Build this project as a real full-stack application.
+
+Do not simply return a design concept or a collection of static HTML pages.
+
+Start by creating:
+1. Complete application architecture.
+2. Frontend project structure.
+3. Backend project structure.
+4. PostgreSQL database schema.
+5. Authentication system.
+6. API structure.
+7. Telecom integration layer.
+8. Payment integration layer.
+9. Customer dashboard.
+10. Administrator dashboard.
+
+Then implement all features in organized modules.
+
+Use reusable components, shared types, consistent validation, and clean coding practices.
+
+For every feature:
+- Build the user interface.
+- Implement the backend endpoint.
+- Connect the database.
+- Add permissions.
+- Add validation.
+- Handle errors.
+- Add loading and success states.
+- Write appropriate tests.
+
+If an external service requires API credentials:
+- Create its integration module.
+- Provide a clear configuration screen.
+- Include a sandbox or test mode where supported.
+- Explain which credentials are required.
+- Do not pretend the service is connected until a real connection is verified.
+
+If a requested feature cannot be implemented with the available APIs, explain the limitation and provide an appropriate alternative.
+
+Do not replace real integrations with fake data in production.
+
+### 35. DEVELOPMENT PHASES
+
+Build the platform in manageable development phases.
+
+**PHASE 1 — Core Foundation**
+- Project setup.
+- Branding.
+- Homepage.
+- Navigation.
+- Responsive design.
+- Authentication.
+- Database.
+- User profiles.
+
+**PHASE 2 — Marketplace**
+- Country directory.
+- Number search.
+- Provider integration.
+- Number details.
+- Filters.
+- Availability checks.
+
+**PHASE 3 — Transactions**
+- Checkout.
+- Payment gateway.
+- Number ordering.
+- Provider provisioning.
+- Subscription management.
+- Invoices.
+
+**PHASE 4 — Customer Dashboard**
+- Number management.
+- Messaging.
+- Voice configuration.
+- Usage reports.
+- Billing.
+- Notifications.
+
+**PHASE 5 — Administration**
+- Admin dashboard.
+- User management.
+- Provider management.
+- Inventory management.
+- Verification.
+- Financial reporting.
+
+**PHASE 6 — AI AND DEVELOPERS**
+- AI smart search.
+- AI recommendations.
+- AI customer support.
+- Developer API.
+- Webhooks.
+- Documentation.
+
+**PHASE 7 — SECURITY AND LAUNCH**
+- Security testing.
+- Compliance review.
+- Performance optimization.
+- Production deployment.
+- Monitoring.
+- Backups.
+- Launch preparation.
+
+### 36. FINAL DELIVERY REQUIREMENTS
+
+Deliver a complete, organized, maintainable application containing:
+
+- Fully designed public website.
+- Working homepage.
+- International number marketplace.
+- Country directory.
+- Authentication.
+- Customer dashboard.
+- Admin dashboard.
+- Number management.
+- Payment system.
+- Subscription management.
+- Telecom API integrations.
+- Messaging interface.
+- Voice management.
+- AI smart search.
+- AI support assistant.
+- Developer API portal.
+- Database.
+- Backend.
+- Security.
+- Notifications.
+- Responsive PWA.
+- Testing.
+- Deployment configuration.
+- Documentation.
+
+### FINAL PRODUCT VISION
+
+Global Number Hub must become a trusted international virtual phone number marketplace.
+
+Customers should be able to visit the website, discover real available phone numbers, compare prices, complete verification, purchase numbers, activate services, receive supported calls and messages, manage subscriptions, monitor usage, and access support.
+
+Administrators should be able to manage the complete business from one central control panel.
+
+Developers should be able to integrate Global Number Hub services into their own applications through secure APIs.
+
+**Build a real commercial platform, not just a beautiful website.**
+
+Prioritize functionality, security, reliability, scalability, international compatibility, and an exceptional user experience.
